@@ -9,6 +9,12 @@ html,body{margin:0;height:100%;background:#0b141a;color:#e9edef;font-family:-app
    the direct "Messy messages" shortcut on the main Settings screen removes all four, reversibly, with no
    change to the underlying PC script: the features and their code are untouched, just not shown here. */
 #ucpAdvBtn,#ucpExBtn2{display:none!important}
+/* Mobile-only: the ✕ (close) button closes the whole calculator overlay, which on PC reveals the
+   WhatsApp chat behind it. This standalone build has no page behind it, so closing just leaves a
+   blank screen with no way back in except force-closing the app. Hidden here only - closePanel()
+   and the PC close button are both untouched; the Settings/board screens' own "back" (ucpTxCancel2,
+   ucpTxBoard, etc.) still work normally since those switch screens within the app, not close it. */
+#ucpClose{display:none!important}
 /* Mobile-only touch-target resize: same engine/logic as PC, just sized for a thumb instead of a mouse
    cursor. Country-rate chips stack vertically inside each card (.ucp-rates is a column flex), so widening
    the card to a 2-column grid and growing the chip itself is safe - nothing sits 3-across anymore. */
@@ -3279,7 +3285,7 @@ fj|Fiji|فيجي|e
       '<div class="ucp-menu" id="ucpAddCtryBtn"><span>➕ Country</span><span>›</span></div>' +
       '<div class="ucp-menu" id="ucpExpBtn"><span>📤 Export rates (Excel)</span><span>›</span></div>' +
       '<div class="ucp-menu" id="ucpAdvBtn"><span>🧰 Advanced</span><span>›</span></div>' +
-      '<div class="ucp-hint" style="margin-top:4px;text-align:center;opacity:.6;">M1.1</div>' +
+      '<div class="ucp-hint" style="margin-top:4px;text-align:center;opacity:.6;">M1.2</div>' +
       '<div class="ucp-secondary-btn" id="ucpBack">Back</div></div>';
     panel.innerHTML = h;
     panel.classList.add('open');
